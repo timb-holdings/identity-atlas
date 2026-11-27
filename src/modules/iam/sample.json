@@ -1,0 +1,826 @@
+{
+  "meta": {
+    "title": "Identity and Access Atlas",
+    "org": "Example Organisation",
+    "preparedBy": "Identity and access management",
+    "updated": "2026-11-27",
+    "revision": 1,
+    "note": "Illustrative example register."
+  },
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "PSN-001",
+      "kind": "person",
+      "name": "Dana Whitfield",
+      "title": "Chief information security officer",
+      "department": "Security",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "",
+      "email": "dana.whitfield@example.org"
+    },
+    {
+      "id": "PSN-002",
+      "kind": "person",
+      "name": "Marcus Lee",
+      "title": "Compliance manager",
+      "department": "Governance, risk and compliance",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-001",
+      "email": "marcus.lee@example.org"
+    },
+    {
+      "id": "PSN-003",
+      "kind": "person",
+      "name": "Priya Natarajan",
+      "title": "IT operations lead",
+      "department": "IT operations",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-001",
+      "email": "priya.natarajan@example.org"
+    },
+    {
+      "id": "PSN-004",
+      "kind": "person",
+      "name": "Alex Kim",
+      "title": "Accounts payable clerk",
+      "department": "Finance",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-006",
+      "email": "alex.kim@example.org"
+    },
+    {
+      "id": "PSN-005",
+      "kind": "person",
+      "name": "Jordan Blake",
+      "title": "Identity engineer",
+      "department": "Security",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-001",
+      "email": "jordan.blake@example.org"
+    },
+    {
+      "id": "PSN-006",
+      "kind": "person",
+      "name": "Hannah Cole",
+      "title": "Finance controller",
+      "department": "Finance",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "",
+      "email": "hannah.cole@example.org"
+    },
+    {
+      "id": "PSN-007",
+      "kind": "person",
+      "name": "Tom Becker",
+      "title": "Payroll specialist",
+      "department": "People",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-011",
+      "email": "tom.becker@example.org"
+    },
+    {
+      "id": "PSN-008",
+      "kind": "person",
+      "name": "Ravi Shah",
+      "title": "Database administrator",
+      "department": "IT operations",
+      "employment": "Contractor",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-003",
+      "email": "ravi.shah@contractor.example.net"
+    },
+    {
+      "id": "PSN-009",
+      "kind": "person",
+      "name": "Grace Morgan",
+      "title": "Sales operations analyst",
+      "department": "Sales",
+      "employment": "Employee",
+      "status": "Leaver",
+      "leftOn": "2026-10-15",
+      "manager": "",
+      "email": "grace.morgan@example.org"
+    },
+    {
+      "id": "PSN-010",
+      "kind": "person",
+      "name": "Luis Ortega",
+      "title": "Support engineer",
+      "department": "IT operations",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "PSN-003",
+      "email": "luis.ortega@example.org"
+    },
+    {
+      "id": "PSN-011",
+      "kind": "person",
+      "name": "Elena Ruiz",
+      "title": "HR director",
+      "department": "People",
+      "employment": "Employee",
+      "status": "Active",
+      "leftOn": "",
+      "manager": "",
+      "email": "elena.ruiz@example.org"
+    },
+    {
+      "id": "SYS-001",
+      "kind": "system",
+      "name": "Identity provider (SSO)",
+      "type": "Directory",
+      "tier": "Tier 1",
+      "owner": "PSN-005",
+      "mfa": true,
+      "summary": "Single sign-on and MFA for the workforce."
+    },
+    {
+      "id": "SYS-002",
+      "kind": "system",
+      "name": "ERP (finance)",
+      "type": "SaaS",
+      "tier": "Tier 1",
+      "owner": "PSN-006",
+      "mfa": true,
+      "summary": "General ledger, payables and vendor master; sign-in through SSO."
+    },
+    {
+      "id": "SYS-003",
+      "kind": "system",
+      "name": "Payroll system",
+      "type": "On premises",
+      "tier": "Tier 1",
+      "owner": "PSN-011",
+      "mfa": false,
+      "summary": "Pay rates and payroll runs; local sign-in, no MFA."
+    },
+    {
+      "id": "SYS-004",
+      "kind": "system",
+      "name": "Patient records platform",
+      "type": "Cloud",
+      "tier": "Tier 1",
+      "owner": "PSN-003",
+      "mfa": true,
+      "summary": "Electronic health records."
+    },
+    {
+      "id": "SYS-005",
+      "kind": "system",
+      "name": "Production database cluster",
+      "type": "Database",
+      "tier": "Tier 1",
+      "owner": "PSN-003",
+      "mfa": false,
+      "summary": "Databases behind the patient platform and reporting; database logins."
+    },
+    {
+      "id": "SYS-006",
+      "kind": "system",
+      "name": "CRM",
+      "type": "SaaS",
+      "tier": "Tier 3",
+      "owner": "",
+      "mfa": true,
+      "summary": "Customer contacts and the sales pipeline."
+    },
+    {
+      "id": "ENT-001",
+      "kind": "entitlement",
+      "name": "Create and change vendors",
+      "system": "SYS-002",
+      "level": "Sensitive",
+      "summary": "Adds vendors and changes their bank details."
+    },
+    {
+      "id": "ENT-002",
+      "kind": "entitlement",
+      "name": "Approve payments",
+      "system": "SYS-002",
+      "level": "Sensitive",
+      "summary": "Releases payment runs."
+    },
+    {
+      "id": "ENT-003",
+      "kind": "entitlement",
+      "name": "Enter invoices",
+      "system": "SYS-002",
+      "level": "Standard",
+      "summary": ""
+    },
+    {
+      "id": "ENT-004",
+      "kind": "entitlement",
+      "name": "ERP administrator",
+      "system": "SYS-002",
+      "level": "Privileged",
+      "summary": "Configuration, users and workflow."
+    },
+    {
+      "id": "ENT-005",
+      "kind": "entitlement",
+      "name": "Change pay rates",
+      "system": "SYS-003",
+      "level": "Sensitive",
+      "summary": ""
+    },
+    {
+      "id": "ENT-006",
+      "kind": "entitlement",
+      "name": "Approve payroll runs",
+      "system": "SYS-003",
+      "level": "Sensitive",
+      "summary": ""
+    },
+    {
+      "id": "ENT-007",
+      "kind": "entitlement",
+      "name": "Payroll administrator",
+      "system": "SYS-003",
+      "level": "Privileged",
+      "summary": ""
+    },
+    {
+      "id": "ENT-008",
+      "kind": "entitlement",
+      "name": "Global administrator",
+      "system": "SYS-001",
+      "level": "Privileged",
+      "summary": "Full control of the directory and every SSO application."
+    },
+    {
+      "id": "ENT-009",
+      "kind": "entitlement",
+      "name": "User administrator",
+      "system": "SYS-001",
+      "level": "Sensitive",
+      "summary": "Creates users, resets passwords and MFA."
+    },
+    {
+      "id": "ENT-010",
+      "kind": "entitlement",
+      "name": "Read patient records",
+      "system": "SYS-004",
+      "level": "Sensitive",
+      "summary": ""
+    },
+    {
+      "id": "ENT-011",
+      "kind": "entitlement",
+      "name": "Patient platform administrator",
+      "system": "SYS-004",
+      "level": "Privileged",
+      "summary": "Configuration and audit settings."
+    },
+    {
+      "id": "ENT-012",
+      "kind": "entitlement",
+      "name": "Database owner (db_owner)",
+      "system": "SYS-005",
+      "level": "Privileged",
+      "summary": ""
+    },
+    {
+      "id": "ENT-013",
+      "kind": "entitlement",
+      "name": "Read-only reporting",
+      "system": "SYS-005",
+      "level": "Standard",
+      "summary": ""
+    },
+    {
+      "id": "ENT-014",
+      "kind": "entitlement",
+      "name": "CRM user",
+      "system": "SYS-006",
+      "level": "Standard",
+      "summary": ""
+    },
+    {
+      "id": "ENT-015",
+      "kind": "entitlement",
+      "name": "Export all contacts",
+      "system": "SYS-006",
+      "level": "Sensitive",
+      "summary": ""
+    },
+    {
+      "id": "ROL-001",
+      "kind": "role",
+      "name": "AP clerk",
+      "system": "SYS-002",
+      "owner": "PSN-006",
+      "entitlements": [
+        "ENT-003",
+        "ENT-001"
+      ],
+      "summary": "Day-to-day payables."
+    },
+    {
+      "id": "ROL-002",
+      "kind": "role",
+      "name": "AP approver",
+      "system": "SYS-002",
+      "owner": "PSN-006",
+      "entitlements": [
+        "ENT-002"
+      ],
+      "summary": "Approves payment runs."
+    },
+    {
+      "id": "ROL-003",
+      "kind": "role",
+      "name": "Payroll processor",
+      "system": "SYS-003",
+      "owner": "PSN-011",
+      "entitlements": [
+        "ENT-005",
+        "ENT-006"
+      ],
+      "summary": "Runs payroll end to end."
+    },
+    {
+      "id": "ROL-004",
+      "kind": "role",
+      "name": "Clinician",
+      "system": "SYS-004",
+      "owner": "PSN-003",
+      "entitlements": [
+        "ENT-010"
+      ],
+      "summary": "Clinical read access."
+    },
+    {
+      "id": "ROL-005",
+      "kind": "role",
+      "name": "Sales user",
+      "system": "SYS-006",
+      "owner": "",
+      "entitlements": [
+        "ENT-014",
+        "ENT-015"
+      ],
+      "summary": "Standard sales access."
+    },
+    {
+      "id": "ROL-006",
+      "kind": "role",
+      "name": "Helpdesk",
+      "system": "SYS-001",
+      "owner": "PSN-005",
+      "entitlements": [
+        "ENT-009"
+      ],
+      "summary": "Password and MFA resets."
+    },
+    {
+      "id": "ROL-007",
+      "kind": "role",
+      "name": "Report reader",
+      "system": "SYS-005",
+      "owner": "PSN-003",
+      "entitlements": [
+        "ENT-013"
+      ],
+      "summary": "Read-only reporting."
+    },
+    {
+      "id": "SOD-001",
+      "kind": "rule",
+      "name": "Vendor maintenance and payment approval",
+      "a": [
+        "ENT-001"
+      ],
+      "b": [
+        "ENT-002"
+      ],
+      "severity": "High",
+      "summary": "One person could add a vendor, or change its bank details, and pay it."
+    },
+    {
+      "id": "SOD-002",
+      "kind": "rule",
+      "name": "Pay rate changes and payroll approval",
+      "a": [
+        "ENT-005"
+      ],
+      "b": [
+        "ENT-006"
+      ],
+      "severity": "High",
+      "summary": "One person could raise a pay rate and approve the run that pays it."
+    },
+    {
+      "id": "SOD-003",
+      "kind": "rule",
+      "name": "Invoice entry and payment approval",
+      "a": [
+        "ENT-003"
+      ],
+      "b": [
+        "ENT-002"
+      ],
+      "severity": "Medium",
+      "summary": "One person could enter an invoice and approve its payment."
+    },
+    {
+      "id": "SOD-004",
+      "kind": "rule",
+      "name": "Database ownership and platform administration",
+      "a": [
+        "ENT-012"
+      ],
+      "b": [
+        "ENT-011"
+      ],
+      "severity": "Medium",
+      "summary": "One person could change patient data in the database and the platform audit settings that would show it."
+    },
+    {
+      "id": "ACC-001",
+      "kind": "account",
+      "name": "dana.whitfield",
+      "system": "SYS-001",
+      "person": "PSN-001",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-25",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-008"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-002",
+      "kind": "account",
+      "name": "jordan.blake",
+      "system": "SYS-001",
+      "person": "PSN-005",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-26",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-006"
+      ],
+      "entitlements": [
+        "ENT-008"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-003",
+      "kind": "account",
+      "name": "akim",
+      "system": "SYS-002",
+      "person": "PSN-004",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-24",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-001",
+        "ROL-002"
+      ],
+      "entitlements": [],
+      "summary": "Given AP approver to cover leave in August."
+    },
+    {
+      "id": "ACC-004",
+      "kind": "account",
+      "name": "hcole",
+      "system": "SYS-002",
+      "person": "PSN-006",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-20",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-002"
+      ],
+      "entitlements": [
+        "ENT-004"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-005",
+      "kind": "account",
+      "name": "tbecker",
+      "system": "SYS-003",
+      "person": "PSN-007",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": false,
+      "lastLogin": "2026-11-21",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-003"
+      ],
+      "entitlements": [],
+      "summary": ""
+    },
+    {
+      "id": "ACC-006",
+      "kind": "account",
+      "name": "payroll-admin",
+      "system": "SYS-003",
+      "person": "",
+      "type": "Shared",
+      "status": "Enabled",
+      "owner": "PSN-011",
+      "mfa": false,
+      "lastLogin": "2026-11-02",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-007"
+      ],
+      "summary": "Password kept in the HR safe."
+    },
+    {
+      "id": "ACC-007",
+      "kind": "account",
+      "name": "rshah_dba",
+      "system": "SYS-005",
+      "person": "PSN-008",
+      "type": "Privileged",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": false,
+      "lastLogin": "2026-11-26",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-012"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-008",
+      "kind": "account",
+      "name": "rshah",
+      "system": "SYS-004",
+      "person": "PSN-008",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-10",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-011"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-009",
+      "kind": "account",
+      "name": "gmorgan",
+      "system": "SYS-006",
+      "person": "PSN-009",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-03",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-005"
+      ],
+      "entitlements": [],
+      "summary": ""
+    },
+    {
+      "id": "ACC-010",
+      "kind": "account",
+      "name": "grace.morgan",
+      "system": "SYS-001",
+      "person": "PSN-009",
+      "type": "User",
+      "status": "Disabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-10-14",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [],
+      "summary": ""
+    },
+    {
+      "id": "ACC-011",
+      "kind": "account",
+      "name": "svc-etl",
+      "system": "SYS-005",
+      "person": "",
+      "type": "Service",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": false,
+      "lastLogin": "2026-11-26",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-013"
+      ],
+      "summary": "Nightly extract to the data warehouse."
+    },
+    {
+      "id": "ACC-012",
+      "kind": "account",
+      "name": "old_reporting",
+      "system": "SYS-005",
+      "person": "",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": false,
+      "lastLogin": "2025-12-01",
+      "created": "2023-03-01",
+      "roles": [],
+      "entitlements": [
+        "ENT-013"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-013",
+      "kind": "account",
+      "name": "breakglass-01",
+      "system": "SYS-001",
+      "person": "",
+      "type": "Break-glass",
+      "status": "Enabled",
+      "owner": "PSN-001",
+      "mfa": true,
+      "lastLogin": "",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-008"
+      ],
+      "summary": "Sealed credentials; used only if SSO fails."
+    },
+    {
+      "id": "ACC-014",
+      "kind": "account",
+      "name": "luis.ortega",
+      "system": "SYS-001",
+      "person": "PSN-010",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-26",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-006"
+      ],
+      "entitlements": [],
+      "summary": ""
+    },
+    {
+      "id": "ACC-015",
+      "kind": "account",
+      "name": "lortega",
+      "system": "SYS-004",
+      "person": "PSN-010",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-07-01",
+      "created": "2024-01-15",
+      "roles": [
+        "ROL-004"
+      ],
+      "entitlements": [],
+      "summary": ""
+    },
+    {
+      "id": "ACC-016",
+      "kind": "account",
+      "name": "pnatarajan",
+      "system": "SYS-004",
+      "person": "PSN-003",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-22",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-011"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-017",
+      "kind": "account",
+      "name": "eruiz",
+      "system": "SYS-003",
+      "person": "PSN-011",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": false,
+      "lastLogin": "2026-11-19",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-006"
+      ],
+      "summary": ""
+    },
+    {
+      "id": "ACC-018",
+      "kind": "account",
+      "name": "mlee",
+      "system": "SYS-002",
+      "person": "PSN-002",
+      "type": "User",
+      "status": "Enabled",
+      "owner": "",
+      "mfa": true,
+      "lastLogin": "2026-11-18",
+      "created": "2024-01-15",
+      "roles": [],
+      "entitlements": [
+        "ENT-003"
+      ],
+      "summary": "Read access for audit sampling."
+    },
+    {
+      "id": "REV-001",
+      "kind": "review",
+      "name": "ERP access review, Q3",
+      "systems": [
+        "SYS-002"
+      ],
+      "reviewer": "PSN-006",
+      "completed": "2026-09-30",
+      "cycleMonths": 3,
+      "summary": "Two leavers removed; AP approver for Alex Kim kept until leave cover ends."
+    },
+    {
+      "id": "REV-002",
+      "kind": "review",
+      "name": "Payroll access review, 2025",
+      "systems": [
+        "SYS-003"
+      ],
+      "reviewer": "PSN-011",
+      "completed": "2025-10-15",
+      "cycleMonths": 12,
+      "summary": "No changes."
+    },
+    {
+      "id": "REV-003",
+      "kind": "review",
+      "name": "Privileged access review, first half",
+      "systems": [
+        "SYS-001",
+        "SYS-005"
+      ],
+      "reviewer": "PSN-001",
+      "completed": "2026-06-30",
+      "cycleMonths": 6,
+      "summary": "Break-glass seal checked."
+    }
+  ],
+  "dormantDays": 90,
+  "reviewMonths": 12,
+  "updatedAt": "",
+  "sample": true,
+  "acceptances": []
+}
